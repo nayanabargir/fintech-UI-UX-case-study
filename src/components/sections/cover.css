@@ -126,20 +126,20 @@
 .cover__phone-real {
   filter: drop-shadow(0 44px 80px rgba(0, 0, 0, 0.52));
   position: relative;
-  left: -120px;
+  left: -36px;
   z-index: 2;
   isolation: isolate;
   overflow: visible;
 }
 .cover__hero-image {
   display: block;
-  width: min(100%, 860px);
+  width: min(100%, 680px);
   height: auto;
   object-fit: contain;
   object-position: center left;
   mix-blend-mode: screen;
   opacity: 0.98;
-  transform: scale(1.95);
+  transform: scale(1.48);
   transform-origin: center left;
   -webkit-box-reflect: below -8px
     linear-gradient(to bottom, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.06) 20%, transparent 46%);
@@ -149,9 +149,9 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 860px;
-  height: 920px;
-  transform: translate(-38%, -48%);
+  width: 640px;
+  height: 700px;
+  transform: translate(-34%, -48%);
   z-index: -1;
   background:
     radial-gradient(ellipse at center, rgba(180, 16, 79, 0.24), transparent 62%),
@@ -184,15 +184,15 @@
     gap: 26px;
   }
   .cover__phone-real {
-    left: -72px;
+    left: -12px;
   }
   .cover__hero-image {
-    width: min(100%, 720px);
-    transform: scale(1.72);
+    width: min(100%, 580px);
+    transform: scale(1.34);
   }
   .cover__reflection {
-    width: 720px;
-    height: 780px;
+    width: 560px;
+    height: 620px;
   }
 }
 
