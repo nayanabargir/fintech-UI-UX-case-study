@@ -1,0 +1,69 @@
+.pe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pe-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 46px rgba(60, 6, 24, 0.06);
+  display: flex; flex-direction: column;
+}
+.pe-card__head {
+  display: flex; gap: 16px; align-items: center;
+  padding: 26px 28px 18px;
+}
+.pe-avatar {
+  width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px #f6d6e2;
+}
+.pe-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pe-card__head h3 { font-size: 21px; font-weight: 800; }
+.pe-role { font-size: 14px; font-weight: 700; color: var(--ink-900); margin-top: 2px; }
+.pe-meta { font-size: 12px; color: var(--ink-400); margin-top: 3px; }
+
+.pe-quote {
+  margin: 0 28px 22px;
+  padding: 14px 18px;
+  background: linear-gradient(100deg, #fff2f7, #fdeef3);
+  border-radius: 12px;
+  font-size: 15px; font-weight: 700; font-style: italic;
+  color: var(--brand); line-height: 1.4;
+}
+.pe-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 28px 24px; }
+.pe-cols h4 {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--brand); margin-bottom: 12px;
+}
+.pe-cols ul { list-style: none; display: grid; gap: 9px; }
+.pe-cols li {
+  position: relative; padding-left: 20px;
+  font-size: 13.5px; color: var(--ink-700); line-height: 1.35;
+}
+.pe-cols li::before {
+  content: '✓'; position: absolute; left: 0; top: 0;
+  color: var(--brand); font-weight: 800; font-size: 12px;
+}
+.pe-jobs {
+  margin-top: auto;
+  background: linear-gradient(120deg, #a4123f, #c9003c);
+  padding: 18px 24px 20px;
+  color: #fff;
+}
+.pe-jobs__label {
+  display: block; text-align: center;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 12px; opacity: 0.9;
+}
+.pe-jobs__list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pe-jobs__list span {
+  font-size: 11.5px; font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px; padding: 5px 12px;
+}
+
+@media (max-width: 860px) {
+  .pe-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .pe-cols { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,40 @@
+.att { background: #fff; }
+.att--hero { background: linear-gradient(180deg, #fff 60%, #fff5f8); }
+.att__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 16px 0; color: #a4123f;
+}
+.att__body {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 10px 18px 0;
+}
+.att__art {
+  width: 100%; height: 110px; border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, #fff1f6, #fff);
+  display: grid; place-items: center; margin-bottom: 10px;
+}
+.att--hero .att__art { height: 128px; }
+.att__title { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8699; }
+.att__time { font-size: 30px; font-weight: 800; color: #1a1230; margin: 2px 0; }
+.att__time small { font-size: 13px; font-weight: 600; color: #8a8699; }
+.att--hero .att__label { font-weight: 800; color: #1a1230; }
+.att__label { font-size: 12px; color: #8a8699; margin-top: 4px; }
+.att__place { font-size: 15px; font-weight: 800; color: #a4123f; margin-top: 2px; }
+.att__loc {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; color: #c9003c; margin-top: 8px; max-width: 200px;
+}
+.att__foot { padding: 0 18px 16px; }
+.att__cta {
+  width: 100%; border: none; border-radius: 12px;
+  background: #a4123f; color: #fff;
+  font-family: var(--font-sans); font-weight: 700; font-size: 14px;
+  padding: 13px; cursor: pointer;
+  box-shadow: 0 10px 22px rgba(164, 18, 63, 0.28);
+}
+.att__cta.is-done { background: #10b981; box-shadow: 0 10px 22px rgba(16, 185, 129, 0.28); }
+.att__links {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin-top: 12px; font-size: 11px; font-weight: 700; color: #c9003c;
+}
+.att__links i { width: 1px; height: 12px; background: #ecc9d6; }

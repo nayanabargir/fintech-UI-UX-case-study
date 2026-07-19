@@ -1,0 +1,126 @@
+/* ======= Shared styling for in-phone app screens ======= */
+.scr {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  color: #1a1230;
+  overflow: hidden;
+}
+.scr__status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.scr__status.dark { color: #1a1230; }
+.scr__status svg { display: inline-block; }
+
+/* burgundy rounded header */
+.scr__top {
+  background: linear-gradient(135deg, #7a0e2c, #a4123f);
+  padding: 6px 16px 26px;
+  border-radius: 0 0 26px 26px;
+  color: #fff;
+}
+.scr__toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.scr__logo {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; color: #a4123f;
+  display: grid; place-items: center; font-weight: 800; font-size: 15px;
+}
+.scr__topicons { display: flex; gap: 12px; align-items: center; }
+.scr__avatar {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: linear-gradient(135deg,#ffb0c4,#e11d5a);
+}
+.scr__search {
+  margin-top: 14px;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.16);
+  border-radius: 12px; padding: 9px 12px;
+  font-size: 12px; color: rgba(255,255,255,0.8);
+}
+
+.scr__body { flex: 1; overflow: hidden; padding: 0 16px; }
+
+.scr__banner {
+  text-align: center;
+  margin: 16px 0 8px;
+}
+.scr__banner h4 {
+  font-family: var(--font-hand);
+  font-size: 20px; font-weight: 700; color: #1a1230;
+  letter-spacing: 0.02em;
+}
+.scr__banner span {
+  font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #a89aa2;
+}
+
+.scr__illus {
+  height: 118px;
+  margin: 4px 8px 10px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 40%, #ffe1ec, transparent 60%),
+    radial-gradient(circle at 75% 60%, #ffd0e0, transparent 55%),
+    #fff5f8;
+  position: relative;
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.scr__counts {
+  display: flex; justify-content: center; gap: 30px;
+  margin: 6px 0 14px;
+}
+.scr__count b { font-size: 22px; font-weight: 800; color: #a4123f; }
+.scr__count span { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8699; margin-left: 4px; }
+
+.scr__actions {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+  background: linear-gradient(135deg,#8a0f30,#a4123f);
+  border-radius: 18px; padding: 14px 10px;
+}
+.scr__action {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: #fff; text-align: center;
+}
+.scr__action .ic {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: rgba(255,255,255,0.16);
+  display: grid; place-items: center;
+}
+.scr__action small { font-size: 8px; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.92; }
+
+.scr__fab {
+  position: absolute;
+  bottom: 14px; left: 50%; transform: translateX(-50%);
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #a4123f; color: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 20px rgba(164,18,63,0.4);
+  z-index: 4;
+}
+
+/* timeline list rows (Plan Your Day) */
+.scr__list { margin-top: 2px; }
+.scr__row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 9px 0; border-top: 1px solid #f1eaee;
+}
+.scr__time { font-size: 12px; font-weight: 800; color: #1a1230; min-width: 34px; }
+.scr__time small { display: block; font-size: 8px; color: #a89aa2; font-weight: 600; }
+.scr__task b { font-size: 11px; font-weight: 700; color: #a4123f; display: block; }
+.scr__task span { font-size: 11px; color: #55506a; }
+.scr__dur { margin-left: auto; font-size: 9px; color: #a89aa2; white-space: nowrap; }

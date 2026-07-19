@@ -1,0 +1,44 @@
+.att-kicker {
+  font-size: 14px; font-weight: 800; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--brand);
+}
+.att-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 480px;
+  margin-bottom: 40px;
+}
+.att-fan__item {
+  margin: 0 -26px;
+  filter: drop-shadow(0 24px 40px rgba(60, 6, 24, 0.16));
+  transition: transform 0.4s var(--ease);
+}
+.att-fan__item:nth-child(1) { transform: translateY(24px) rotate(-8deg); }
+.att-fan__item:nth-child(2) { transform: translateY(10px) rotate(-4deg); }
+.att-fan__item.is-hero { z-index: 5; margin: 0 -10px; }
+.att-fan__item:nth-child(4) { transform: translateY(10px) rotate(4deg); }
+.att-fan__item:nth-child(5) { transform: translateY(24px) rotate(8deg); }
+.att-fan__item:hover { transform: translateY(-6px) rotate(0deg); z-index: 6; }
+
+.att-features {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  background: linear-gradient(120deg, #fdeef3, #fff6f9);
+  border: 1px solid #f6d6e2; border-radius: var(--radius);
+  padding: 28px 26px;
+}
+.att-feature { display: flex; gap: 12px; align-items: flex-start; }
+.att-feature .icon-badge { width: 44px; height: 44px; flex-shrink: 0; }
+.att-feature h4 { font-size: 14.5px; font-weight: 700; color: var(--ink-900); }
+.att-feature p { font-size: 12.5px; line-height: 1.4; color: var(--ink-500); margin-top: 3px; }
+
+@media (max-width: 1000px) {
+  .att-fan__item { margin: 0 -18px; }
+  .att-features { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+}
+@media (max-width: 720px) {
+  .att-fan { flex-wrap: wrap; gap: 20px; min-height: 0; }
+  .att-fan__item, .att-fan__item:nth-child(n) { margin: 0; transform: none; }
+  .att-features { grid-template-columns: 1fr; }
+}

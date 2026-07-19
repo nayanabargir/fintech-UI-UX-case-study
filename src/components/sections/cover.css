@@ -1,0 +1,244 @@
+.cover {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(44% 42% at 76% 24%, rgba(179, 14, 77, 0.44) 0%, transparent 72%),
+    radial-gradient(32% 34% at 85% 72%, rgba(130, 7, 54, 0.24) 0%, transparent 78%),
+    linear-gradient(160deg, #360414 0%, #23020d 52%, #120109 100%);
+  overflow: hidden;
+  padding: 120px 0 80px;
+  perspective: 1400px;
+}
+.cover__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.cover__glow--1 {
+  width: 560px; height: 560px;
+  right: -40px; top: -10px;
+  background: radial-gradient(circle, rgba(174, 10, 72, 0.54), transparent 72%);
+}
+.cover__glow--2 {
+  width: 460px; height: 460px;
+  left: -120px; bottom: -120px;
+  background: radial-gradient(circle, rgba(95, 7, 36, 0.55), transparent 72%);
+}
+.cover__lines {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 78% 34%, rgba(255, 146, 188, 0.08), transparent 18%),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 60px,
+      rgba(255, 255, 255, 0.022) 60px 61px
+    );
+  pointer-events: none;
+}
+
+.cover__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.cover__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 210, 224, 0.85);
+  margin-bottom: 18px;
+}
+.cover__title {
+  font-size: clamp(46px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.cover__word { display: block; overflow: hidden; }
+.cover__word span { display: block; }
+.cover__word:last-child span {
+  background: linear-gradient(100deg, #ff5c86, #ffa8c0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cover__lede {
+  margin-top: 26px;
+  max-width: 470px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 236, 243, 0.78);
+}
+.cover__meta {
+  margin-top: 40px;
+  display: flex;
+  gap: 44px;
+  flex-wrap: wrap;
+}
+.cover__meta dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff6f92;
+  margin-bottom: 8px;
+}
+.cover__meta dd { font-size: 15px; font-weight: 500; color: #fff; }
+.cover__nda {
+  margin-top: 40px;
+  font-size: 12px;
+  color: rgba(255, 210, 224, 0.4);
+}
+
+.cover__phone {
+  display: flex;
+  justify-content: flex-start;
+  position: relative;
+  transform-style: preserve-3d;
+  padding-left: 0;
+  overflow: visible;
+  min-width: 0;
+}
+.cover__phone-float {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 0px;
+  margin-left: 10px;
+  width: 100%;
+}
+.cover__phone-real {
+  filter: drop-shadow(0 44px 80px rgba(0, 0, 0, 0.52));
+  position: relative;
+  left: -120px;
+  z-index: 2;
+  isolation: isolate;
+  overflow: visible;
+}
+.cover__hero-image {
+  display: block;
+  width: min(100%, 860px);
+  height: auto;
+  object-fit: contain;
+  object-position: center left;
+  mix-blend-mode: screen;
+  opacity: 0.98;
+  transform: scale(1.95);
+  transform-origin: center left;
+  -webkit-box-reflect: below -8px
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.06) 20%, transparent 46%);
+}
+/* soft glow bloom behind the phone */
+.cover__reflection {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 860px;
+  height: 920px;
+  transform: translate(-38%, -48%);
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, rgba(180, 16, 79, 0.24), transparent 62%),
+    radial-gradient(ellipse at center, rgba(255, 120, 173, 0.08), transparent 74%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.cover__scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 210, 224, 0.6);
+}
+.cover__scroll-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: #ff6f92;
+}
+
+@media (max-width: 1200px) {
+  .cover__inner {
+    gap: 26px;
+  }
+  .cover__phone-real {
+    left: -72px;
+  }
+  .cover__hero-image {
+    width: min(100%, 720px);
+    transform: scale(1.72);
+  }
+  .cover__reflection {
+    width: 720px;
+    height: 780px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cover {
+    padding: 104px 0 72px;
+  }
+  .cover__inner { grid-template-columns: 1fr; gap: 40px; }
+  .cover__phone { order: -1; }
+  .cover__phone {
+    width: 100%;
+    justify-content: center;
+    padding-left: 0;
+  }
+  .cover__phone-float {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .cover__phone-real {
+    left: 0;
+  }
+  .cover__hero-image {
+    width: min(100%, 420px);
+    transform: scale(1.28);
+  }
+}
+
+@media (max-width: 640px) {
+  .cover {
+    padding: 96px 0 56px;
+    min-height: auto;
+  }
+  .cover__title {
+    font-size: clamp(42px, 16vw, 72px);
+  }
+  .cover__lede {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .cover__meta {
+    gap: 18px 28px;
+  }
+  .cover__nda {
+    margin-top: 28px;
+  }
+  .cover__scroll {
+    display: none;
+  }
+}

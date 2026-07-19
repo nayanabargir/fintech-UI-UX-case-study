@@ -1,0 +1,19 @@
+.wf-flow-label {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 26px;
+}
+.wf-art {
+  display: flex;
+  justify-content: center;
+}
+.wf-art img {
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  border-radius: 16px;
+}

@@ -1,0 +1,22 @@
+.pl__head { display: flex; align-items: center; justify-content: space-between; padding: 4px 16px 6px; }
+.pl__banner { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0 8px; }
+.pl__banner-art { width: 70px; height: 40px; display: grid; place-items: center; }
+.pl__banner b { font-family: var(--font-hand); font-size: 18px; color: #1a1230; }
+.pl__cal { padding: 0 14px; }
+.pl__month { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #1a1230; }
+.pl__month span { margin-left: auto; color: #a4123f; font-size: 15px; }
+.pl__week { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 8px; }
+.pl__week span { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: #55506a; padding: 4px 0; border-radius: 8px; }
+.pl__week i { font-size: 8px; color: #a89aa2; font-style: normal; }
+.pl__week .is-today { background: #a4123f; color: #fff; }
+.pl__week .is-today i { color: rgba(255,255,255,0.7); }
+.pl__body { flex: 1; overflow: hidden; padding: 8px 14px 0; }
+.pl__intime { font-size: 9px; color: #8a8699; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.pl__intime b { margin-left: auto; color: #a4123f; }
+.pl__row { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid #f1eaee; }
+.pl__time { font-size: 12px; font-weight: 800; color: #1a1230; min-width: 26px; }
+.pl__time small { font-size: 7px; vertical-align: super; color: #a89aa2; }
+.pl__task { flex: 1; }
+.pl__task b { display: block; font-size: 10px; color: #a4123f; }
+.pl__task span { font-size: 10px; color: #55506a; }
+.pl__dur { font-size: 8px; color: #a89aa2; white-space: nowrap; }
