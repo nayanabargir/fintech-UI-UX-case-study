@@ -4,6 +4,8 @@ import { fadeUp, stagger, viewport } from '../ui/motion'
 import { IcChart, IcCalendar, IcMail, IcCheck, IcUsers, IcPin } from './phone-screens/icons'
 import './fragmented.css'
 
+const SHRUG_SRC = `${import.meta.env.BASE_URL}assets/shrug.png`
+
 const IMPACTS = [
   { t: 'Constant Context Switching', b: 'Frequent movement between tools reduced focus and efficiency.', ic: 'M4 12a8 8 0 0 1 14-5m2 5a8 8 0 0 1-14 5M17 4v3h-3M7 20v-3h3' },
   { t: 'Manual Coordination', b: 'Teams relied on follow-ups to stay aligned.', ic: 'M9 8a3 3 0 1 0 0-.001M4 20a5 5 0 0 1 10 0M17 8l2 2 3-3' },
@@ -38,7 +40,7 @@ export default function Fragmented() {
             <div className="fr-orbit__ring fr-orbit__ring--1" />
             <div className="fr-orbit__ring fr-orbit__ring--2" />
             <div className="fr-orbit__center">
-              <img src="/assets/shrug.png" alt="Relationship manager overwhelmed by scattered tools" />
+              <img src={SHRUG_SRC} alt="Relationship manager overwhelmed by scattered tools" />
             </div>
             {SATELLITES.map((s, i) => {
               const ang = (i / SATELLITES.length) * Math.PI * 2 - Math.PI / 2

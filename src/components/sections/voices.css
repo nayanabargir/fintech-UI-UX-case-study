@@ -2,21 +2,30 @@
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 48px;
-  align-items: center;
+  align-items: start;
+}
+
+.vo-right {
+  padding-top: 118px;
 }
 .vo-panel {
   margin-top: 6px;
-  background: linear-gradient(160deg, #fff6f9, #fdeef3);
-  border: 1px solid #f6d6e2;
-  border-radius: var(--radius);
-  padding: 30px;
-  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  background: linear-gradient(180deg, #fbe4ee 0%, #fdeff5 100%);
+  border: none;
+  /* softer arch on top, flatter and shorter than before */
+  border-radius: 220px 220px 20px 20px;
+  padding: 44px 34px 40px;
+  display: flex; flex-direction: column; align-items: center; gap: 30px;
 }
 .vo-panel__illus {
-  width: 100%; max-width: 220px; border-radius: 16px;
-  background: #fff; padding: 14px; display: grid; place-items: center;
+  width: 100%; max-width: 280px; border-radius: 0;
+  background: transparent; padding: 0; display: grid; place-items: center;
 }
-.vo-panel__illus img { width: 100%; height: auto; border-radius: 10px; }
+.vo-panel__illus img {
+  width: 100%; height: auto; border-radius: 0;
+  /* drop the PNG's white backing so the art sits directly on the pink */
+  mix-blend-mode: multiply;
+}
 .vo-panel__stats { display: flex; align-items: center; gap: 24px; }
 .vo-panel__stats b { display: block; font-size: 40px; font-weight: 800; color: var(--brand); line-height: 1; }
 .vo-panel__stats span { font-size: 12px; color: var(--ink-500); }
@@ -51,6 +60,7 @@
 
 @media (max-width: 960px) {
   .vo-grid { grid-template-columns: 1fr; gap: 34px; }
+  .vo-right { padding-top: 0; }
 }
 @media (max-width: 560px) {
   .vo-quotes { grid-template-columns: 1fr; }

@@ -1,19 +1,70 @@
+/* --- Full-bleed, full-height layout so the section fills one screen --- */
+#understand.section {
+  padding: 0;
+  min-height: 100svh;
+  align-items: stretch;
+}
+
+#understand .container {
+  max-width: 100%;
+  padding: 0;
+  display: flex;
+}
+
+.un-surface {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  /* generous top padding so the heading/steps clear the fixed nav pill;
+     horizontal padding centers content in a 1200px box = the nav's max-width,
+     so the left edge lines up with the nav bar (bg still spans full width) */
+  padding: clamp(104px, 12vh, 132px) max(24px, calc((100% - 1200px) / 2)) clamp(40px, 6vh, 72px);
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(28px, 4vh, 52px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.52) 38%, rgba(255, 255, 255, 0.42) 100%),
+    var(--un-bg);
+  background-size: cover;
+  background-position: center;
+}
+
 .un-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 56px;
+  /* left column sized to the heading/paragraph; steps sit right after it */
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: 44px;
   align-items: start;
 }
+
+.un-grid .head .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.un-grid .head .section-sub {
+  max-width: 340px;
+}
+
 .un-steps {
+  --un-chip-size: 34px;
+  --un-steps-top-pad: 8px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  padding-top: 8px;
+  max-width: 560px;
+  margin-top: var(--section-head-offset, 64px);
+  padding-top: var(--un-steps-top-pad);
 }
+
 .un-steps__line {
   position: absolute;
-  top: 16px;
+  top: calc(var(--un-steps-top-pad) + (var(--un-chip-size) / 2));
+  transform: translateY(-50%);
   left: 12px;
   right: 12px;
   height: 2px;
@@ -21,23 +72,82 @@
   background-size: 10px 2px;
   opacity: 0.4;
 }
-.un-step { display: flex; flex-direction: column; gap: 10px; }
-.un-step .num-chip { position: relative; z-index: 2; }
+
+.un-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 190px;
+}
+
+.un-step .num-chip {
+  position: relative;
+  z-index: 2;
+}
 
 .un-stats {
-  margin-top: 46px;
+  margin-top: clamp(150px, 28vh, 180px); /* pushes the box down a little */
+  align-self: center;                 /* horizontally centers the box */
+  width: 100%;
+  max-width: 920px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: linear-gradient(100deg, #fff, #fdf4f7);
+  align-items: center;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.98), rgba(255, 247, 250, 0.98));
   border-color: #f6d6e2;
-  padding: 28px 20px;
+  /* slim & smart — compact height */
+  padding: 16px 22px;
+  border-radius: 16px;
+  backdrop-filter: blur(2px);
 }
-.un-stat { text-align: left; padding: 0 14px; border-left: 1px solid #f1dbe4; }
-.un-stat:first-child { border-left: none; }
+
+.un-stats .stat-num {
+  font-size: clamp(28px, 3vw, 36px);
+}
+
+.un-stats .stat-label {
+  margin-top: 2px;
+}
+
+.un-stat {
+  text-align: left;
+  padding: 0 14px;
+  border-left: 1px solid #f1dbe4;
+}
+
+.un-stat:first-child {
+  border-left: none;
+}
 
 @media (max-width: 860px) {
-  .un-grid { grid-template-columns: 1fr; gap: 36px; }
-  .un-steps { grid-template-columns: 1fr; gap: 24px; }
-  .un-steps__line { display: none; }
-  .un-stats { grid-template-columns: repeat(2, 1fr); gap: 22px 0; }
+  #understand.section {
+    min-height: auto;
+  }
+
+  .un-surface {
+    min-height: 100svh;
+    padding: 24px 18px;
+    justify-content: flex-start;
+    gap: 28px;
+  }
+
+  .un-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .un-steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .un-steps__line {
+    display: none;
+  }
+
+  .un-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 0;
+  }
 }

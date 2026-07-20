@@ -63,19 +63,19 @@
   margin-bottom: 18px;
 }
 .cover__title {
-  font-size: clamp(46px, 7vw, 88px);
-  font-weight: 800;
+  font-size: 64px;
+  font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.03em;
   color: #fff;
+  white-space: nowrap;
 }
-.cover__word { display: block; overflow: hidden; }
+.cover__word { display: inline-block; overflow: hidden; }
+.cover__word + .cover__word { margin-left: 0.18em; }
 .cover__word span { display: block; }
 .cover__word:last-child span {
-  background: linear-gradient(100deg, #ff5c86, #ffa8c0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: #fff;
 }
 .cover__lede {
   margin-top: 26px;
@@ -169,7 +169,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 30px;
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -227,6 +227,7 @@
   }
   .cover__title {
     font-size: clamp(42px, 16vw, 72px);
+    white-space: normal;
   }
   .cover__lede {
     font-size: 15px;

@@ -18,35 +18,33 @@ const I = {
   doc: <svg viewBox="0 0 24 24" width="20" height="20" {...stk}><path d="M6 3h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /><path d="M8 12h6M8 16h6" /></svg>,
 }
 
-// viewBox 0 0 1000 620 — hub at centre
-const HUB = { x: 532, y: 312, r: 82 }
+// viewBox 0 0 1000 620 — hub centred, nodes placed symmetrically around it
+const HUB = { x: 500, y: 310, r: 82 }
 const FLOW = { info: '#2b2942', handoff: '#e5342b', status: '#3b5bdb' }
 
+// Symmetric radial layout: 3 across the top, 2 per side, 4 across the bottom.
 const NODES = [
-  { id: 'crm', x: 200, y: 96, t: 'CRM System', d: 'Customer data & history', ic: I.crm, c: '#16a34a', f: 'info' },
-  { id: 'cal', x: 470, y: 66, t: 'Calendar & Tasks', d: 'Meetings & reminders', ic: I.cal, c: '#7c3aed', f: 'info' },
-  { id: 'mail', x: 710, y: 96, t: 'Email', d: 'Client communication', ic: I.mail, c: '#ea580c', f: 'info' },
-  { id: 'req', x: 50, y: 250, t: 'Customer Requests', d: 'Calls, emails & notes', ic: I.headset, c: '#2563eb', f: 'handoff' },
-  { id: 'appr', x: 700, y: 250, t: 'Approvals', d: 'Multi-level approvals', ic: I.check, c: '#0d9488', f: 'handoff' },
-  { id: 'track', x: 120, y: 400, t: 'Manual Tracking', d: 'Excel sheet tracking', ic: I.sheet, c: '#16a34a', f: 'status' },
-  { id: 'rep', x: 700, y: 350, t: 'Reporting', d: 'Manual, multi-format', ic: I.bars, c: '#2563eb', f: 'status' },
-  { id: 'docs', x: 205, y: 500, t: 'Documents & Files', d: 'Across drives & folders', ic: I.folder, c: '#7c3aed', f: 'info' },
-  { id: 'perf', x: 410, y: 500, t: 'Performance Tracking', d: 'Targets & scorecards', ic: I.trend, c: '#e5342b', f: 'handoff' },
-  { id: 'field', x: 592, y: 500, t: 'Field Visits', d: 'Via calls / WhatsApp', ic: I.pin, c: '#16a34a', f: 'handoff' },
-  { id: 'paper', x: 786, y: 500, t: 'Paper-based Work', d: 'Forms on paper', ic: I.doc, c: '#92400e', f: 'status' },
+  // top row (mirrored around x=500)
+  { id: 'crm', x: 230, y: 72, t: 'CRM System', d: 'Customer data & history', ic: I.crm, c: '#16a34a', f: 'info' },
+  { id: 'cal', x: 500, y: 72, t: 'Calendar & Tasks', d: 'Meetings & reminders', ic: I.cal, c: '#7c3aed', f: 'info' },
+  { id: 'mail', x: 770, y: 72, t: 'Email', d: 'Client communication', ic: I.mail, c: '#ea580c', f: 'info' },
+  // upper sides (mirrored around x=500, y=248)
+  { id: 'req', x: 118, y: 248, t: 'Customer Requests', d: 'Calls, emails & notes', ic: I.headset, c: '#2563eb', f: 'handoff' },
+  { id: 'appr', x: 882, y: 248, t: 'Approvals', d: 'Multi-level approvals', ic: I.check, c: '#0d9488', f: 'handoff' },
+  // lower sides (mirrored around x=500, y=372)
+  { id: 'track', x: 118, y: 372, t: 'Manual Tracking', d: 'Excel sheet tracking', ic: I.sheet, c: '#16a34a', f: 'status' },
+  { id: 'rep', x: 882, y: 372, t: 'Reporting', d: 'Manual, multi-format', ic: I.bars, c: '#2563eb', f: 'status' },
+  // bottom row (mirrored around x=500)
+  { id: 'docs', x: 200, y: 548, t: 'Documents & Files', d: 'Across drives & folders', ic: I.folder, c: '#7c3aed', f: 'info' },
+  { id: 'perf', x: 400, y: 548, t: 'Performance Tracking', d: 'Targets & scorecards', ic: I.trend, c: '#e5342b', f: 'handoff' },
+  { id: 'field', x: 600, y: 548, t: 'Field Visits', d: 'Via calls / WhatsApp', ic: I.pin, c: '#16a34a', f: 'handoff' },
+  { id: 'paper', x: 800, y: 548, t: 'Paper-based Work', d: 'Forms on paper', ic: I.doc, c: '#92400e', f: 'status' },
 ]
 
 const LEGEND = [
   { c: FLOW.info, t: 'Information / data flow', s: 'between tools' },
   { c: FLOW.handoff, t: 'Manual handoffs / rework', s: 'delays & duplication' },
   { c: FLOW.status, t: 'Status updates & follow-ups', s: 'over calls / messages / emails' },
-]
-
-const ANNOT = [
-  { x: 33, y: 31, t: 'Data entry\nagain' },
-  { x: 67, y: 31, t: 'Info forwarded\nmanually' },
-  { x: 5, y: 62, t: 'Manual\nhandoffs' },
-  { x: 10, y: 86, t: 'Re-entered in\nanother system' },
 ]
 
 function edge(from, to, pad) {
@@ -75,7 +73,6 @@ export default function Ecosystem() {
       <div className="container">
         <div className="eco-top">
           <Reveal className="head">
-            <p className="eyebrow">01 · Empathise</p>
             <h2 className="section-title">The Existing Ecosystem</h2>
             <p className="section-sub">
               Through stakeholder interviews and workflow mapping, we identified
@@ -135,8 +132,10 @@ export default function Ecosystem() {
               key={n.id}
               className="eco-node"
               style={{ left: `${(n.x / 1000) * 100}%`, top: `${(n.y / 620) * 100}%` }}
-              initial={{ opacity: 0, scale: 0.7 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              /* x/y translate keeps the box centred on its coordinate even while
+                 framer-motion animates scale (which overrides any CSS transform) */
+              initial={{ opacity: 0, scale: 0.7, x: '-50%', y: '-50%' }}
+              whileInView={{ opacity: 1, scale: 1, x: '-50%', y: '-50%' }}
               viewport={{ once: false }}
               transition={{ duration: 0.45, delay: 0.15 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
             >
@@ -148,9 +147,6 @@ export default function Ecosystem() {
             </motion.div>
           ))}
 
-          {ANNOT.map((a, i) => (
-            <span key={i} className="eco-annot" style={{ left: `${a.x}%`, top: `${a.y}%` }}>{a.t}</span>
-          ))}
         </Reveal>
 
         <Reveal variants={fadeUp} className="eco-legend">

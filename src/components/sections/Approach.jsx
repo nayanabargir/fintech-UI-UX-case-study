@@ -4,11 +4,11 @@ import { fadeUp, stagger, viewport } from '../ui/motion'
 import './approach.css'
 
 const STEPS = [
-  { n: '01', name: 'Empathise', sub: 'Research & workflow understanding' },
-  { n: '02', name: 'Define', sub: 'Patterns, pain points & opportunities' },
-  { n: '03', name: 'Ideate', sub: 'HMWs, principles & explorations' },
-  { n: '04', name: 'Prototype', sub: 'Wireframes & final UI flows' },
-  { n: '05', name: 'Validate', sub: 'Feedback, refinement & outcomes' },
+  { n: '01', name: 'Empathise', sub: 'Research & workflow understanding', img: `${import.meta.env.BASE_URL}assets/01_empathise.png` },
+  { n: '02', name: 'Define', sub: 'Patterns, pain points & opportunities', img: `${import.meta.env.BASE_URL}assets/02_define.png` },
+  { n: '03', name: 'Ideate', sub: 'HMWs, principles & explorations', img: `${import.meta.env.BASE_URL}assets/03_ideate.png` },
+  { n: '04', name: 'Prototype', sub: 'Wireframes & final UI flows', img: `${import.meta.env.BASE_URL}assets/04_prototype.png` },
+  { n: '05', name: 'Validate', sub: 'Feedback, refinement & outcomes', img: `${import.meta.env.BASE_URL}assets/05_validate.png` },
 ]
 
 export default function Approach() {
@@ -16,7 +16,6 @@ export default function Approach() {
     <section id="approach" className="section section--alt">
       <div className="container">
         <Reveal className="head head--center" style={{ marginBottom: 56 }}>
-          <p className="eyebrow">Design Thinking Approach</p>
           <h2 className="section-title">Design Thinking Approach</h2>
           <p className="section-sub center">
             Built using a human-centered design approach to deeply understand
@@ -36,7 +35,7 @@ export default function Approach() {
             <motion.li className="ap-step" key={s.n} variants={fadeUp}>
               <div className="ap-step__top">
                 <span className="ap-step__ring">
-                  <span className="ap-step__ico">{ICONS[i]}</span>
+                  <img className="ap-step__img" src={s.img} alt="" aria-hidden="true" />
                 </span>
                 {i < STEPS.length - 1 && <span className="ap-step__line" />}
               </div>
@@ -48,27 +47,27 @@ export default function Approach() {
           ))}
         </motion.ol>
 
-        <Reveal className="ap-banner card" style={{ marginTop: 56 }}>
-          <span className="ap-banner__ico">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /><path d="M12 4v3M12 17v3M4 12h3M17 12h3" strokeLinecap="round" /></svg>
+        <Reveal className="ap-banner card" style={{ marginTop: 110 }}>
+          <span className="ap-banner__icon">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/target.png`}
+              alt=""
+              aria-hidden="true"
+            />
           </span>
           <p>
             An evolving process of research, ideation, prototyping and refinement
             focused on creating{' '}
             <strong>seamless, efficient and meaningful user experiences.</strong>
           </p>
-          <div className="ap-banner__leaves">🌿</div>
+          <div className="ap-banner__trail" aria-hidden>
+            <span className="ap-banner__dot ap-banner__dot--1" />
+            <span className="ap-banner__dot ap-banner__dot--2" />
+            <span className="ap-banner__leaf ap-banner__leaf--1" />
+            <span className="ap-banner__leaf ap-banner__leaf--2" />
+          </div>
         </Reveal>
       </div>
     </section>
   )
 }
-
-const ico = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' }
-const ICONS = [
-  <svg viewBox="0 0 24 24" width="24" height="24" {...ico} key="1"><path d="M8 10h6M8 13h4" /><path d="M4 6h10a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3H9l-3 3v-3H4Z" /><path d="M17 8h3v6l-2 2v-2h-1" /></svg>,
-  <svg viewBox="0 0 24 24" width="24" height="24" {...ico} key="2"><rect x="4" y="4" width="14" height="16" rx="2" /><path d="M8 9h6M8 13h4" /><circle cx="18" cy="18" r="3.5" /><path d="m20.5 20.5 1.5 1.5" /></svg>,
-  <svg viewBox="0 0 24 24" width="24" height="24" {...ico} key="3"><path d="M12 3a6 6 0 0 1 3 11v2H9v-2a6 6 0 0 1 3-11Z" /><path d="M9 20h6M10 22h4" /></svg>,
-  <svg viewBox="0 0 24 24" width="24" height="24" {...ico} key="4"><rect x="3" y="5" width="14" height="10" rx="1.5" /><path d="M7 19h6M9 15v4" /><path d="m18 6 3 2-3 2" /></svg>,
-  <svg viewBox="0 0 24 24" width="24" height="24" {...ico} key="5"><path d="M4 13v5M9 9v9M14 11v7M19 6v12" /><path d="M3 20h18" /><circle cx="19" cy="6" r="2.2" /></svg>,
-]

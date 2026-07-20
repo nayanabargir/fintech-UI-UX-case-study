@@ -3,6 +3,8 @@ import { fadeUp, scaleIn } from '../ui/motion'
 import Prototype from './Prototype'
 import './wireframes.css'
 
+const WIREFRAME_IMG_SRC = `${import.meta.env.BASE_URL}assets/wireframes-task.png`
+
 export default function Wireframes() {
   return (
     <section id="wireframes" className="section section--alt">
@@ -20,7 +22,7 @@ export default function Wireframes() {
 
         <Reveal variants={scaleIn} className="wf-art">
           <img
-            src="/assets/wireframes-task.png"
+            src={WIREFRAME_IMG_SRC}
             alt="Task creation wireframe flow: New Task form with task type, attendees, date, time and location, ending in the Plan Your Day view with a 'Customer Meeting Created' confirmation"
           />
         </Reveal>

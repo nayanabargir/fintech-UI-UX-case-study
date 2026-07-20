@@ -4,6 +4,8 @@ import CountUp from '../ui/CountUp'
 import { fadeUp, stagger, viewport } from '../ui/motion'
 import './voices.css'
 
+const INTERVIEW_IMG_SRC = `${import.meta.env.BASE_URL}assets/voice-talk.png`
+
 const QUOTES = [
   { t: "I have to open 6-7 tools every day just to get complete customer information. It's exhausting and nothing shows everything in one place.", big: true },
   { t: 'Information is available somewhere, but finding it takes more time than the actual work.', big: true },
@@ -19,6 +21,7 @@ export default function Voices() {
         <div className="vo-grid">
           <div>
             <Reveal className="head" style={{ marginBottom: 28 }}>
+              <h2 className="section-title">What Users Told Us</h2>
               <p className="section-sub" style={{ color: 'var(--ink-700)', fontWeight: 500 }}>
                 We interviewed Relationship Managers and supervisors to uncover
                 everyday workflow challenges, frustrations, and operational gaps.
@@ -28,7 +31,7 @@ export default function Voices() {
             <Reveal variants={fadeUp} className="vo-panel">
               <div className="vo-panel__illus">
                 <img
-                  src="/assets/voices-interview.png"
+                  src={INTERVIEW_IMG_SRC}
                   alt="Two relationship managers in an interview conversation"
                 />
               </div>
@@ -40,7 +43,7 @@ export default function Voices() {
             </Reveal>
           </div>
 
-          <div>
+          <div className="vo-right">
             <Reveal variants={fadeUp} className="vo-heading">
               Voices from Relationship Managers
             </Reveal>

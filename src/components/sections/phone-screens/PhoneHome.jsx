@@ -2,6 +2,8 @@ import './screens.css'
 import './phonehome.css'
 import { IcSearch, IcBell, IcPlan, IcTarget, IcUsers, IcMenu } from './icons'
 
+const DESK_ILLUSTRATION_SRC = `${import.meta.env.BASE_URL}assets/desk-illustration.png`
+
 // RM landing / "Plan Your Day" hero screen — fully coded to match the design.
 export default function PhoneHome() {
   return (
@@ -42,7 +44,7 @@ export default function PhoneHome() {
       </div>
 
       <div className="ph2__illus">
-        <img src="/assets/desk-illustration.png" alt="Relationship manager planning the day at a desk" />
+        <img src={DESK_ILLUSTRATION_SRC} alt="Relationship manager planning the day at a desk" />
       </div>
 
       <div className="ph2__counts">

@@ -3,9 +3,12 @@ import Reveal from '../ui/Reveal'
 import { fadeUp, stagger, viewport } from '../ui/motion'
 import './personas.css'
 
+const PRIYA_IMG_SRC = `${import.meta.env.BASE_URL}assets/persona-priya.png`
+const RAHUL_IMG_SRC = `${import.meta.env.BASE_URL}assets/persona-rahul.png`
+
 const PEOPLE = [
   {
-    name: 'Priya Sharma', img: '/assets/persona-priya.png', hue: '#e11d5a',
+    name: 'Priya Sharma', img: PRIYA_IMG_SRC, hue: '#e11d5a',
     role: 'Relationship Manager',
     meta: 'Front-line · 3 yrs · Field + Office · Mumbai',
     quote: 'I just want one app that shows me everything for the day.',
@@ -14,7 +17,7 @@ const PEOPLE = [
     jobs: ['Plan my day', 'Customer follow-ups', 'Cross-sell', 'Task tracking', 'Team co-ordination'],
   },
   {
-    name: 'Rahul Seth', img: '/assets/persona-rahul.png', hue: '#a4123f',
+    name: 'Rahul Seth', img: RAHUL_IMG_SRC, hue: '#a4123f',
     role: 'Senior RM / Supervisor',
     meta: 'Team Lead · 8 yrs · Manages 8 RMs · Pune',
     quote: 'I need visibility into what my team is doing without chasing.',

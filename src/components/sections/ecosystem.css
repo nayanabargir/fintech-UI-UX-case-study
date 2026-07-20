@@ -5,9 +5,13 @@
   align-items: start;
   margin-bottom: 30px;
 }
+/* match the left .head padding-top so both columns start at the same line */
+.eco-observed-block {
+  padding-top: var(--section-head-offset, 64px);
+}
 .eco-observed-label {
   font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--brand); margin: 8px 0 16px;
+  text-transform: uppercase; color: var(--brand); margin: 0 0 16px;
 }
 .eco-observed { list-style: none; display: grid; gap: 14px; }
 .eco-observed li {
@@ -39,7 +43,7 @@
 @keyframes ecoFlow { to { stroke-dashoffset: -13; } }
 
 .eco-hub {
-  position: absolute; left: 53.2%; top: 50.3%; transform: translate(-50%, -50%);
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: 21%; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, #fff 30%, #ffe1ec);
   border: 2px solid #f4a8c4;

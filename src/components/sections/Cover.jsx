@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { EASE } from '../ui/motion'
 import './cover.css'
 
+const HERO_PHONE_SRC = `${import.meta.env.BASE_URL}assets/phone%20mockup.png`
+
 const META = [
   { k: 'Role', v: 'UX + UI Design' },
   { k: 'Platform', v: 'Mobile' },
@@ -90,7 +92,7 @@ export default function Cover() {
             <div className="cover__phone-real">
               <img
                 className="cover__hero-image"
-                src="/assets/Pasted Graphic.png"
+                src={HERO_PHONE_SRC}
                 alt="Relationship manager app shown on a floating phone"
               />
             </div>
