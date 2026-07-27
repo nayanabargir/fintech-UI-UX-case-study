@@ -22,7 +22,7 @@ export default function Voices() {
           <div>
             <Reveal className="head" style={{ marginBottom: 28 }}>
               <h2 className="section-title">What Users Told Us</h2>
-              <p className="section-sub" style={{ color: 'var(--ink-700)', fontWeight: 500 }}>
+              <p className="section-sub">
                 We interviewed Relationship Managers and supervisors to uncover
                 everyday workflow challenges, frustrations, and operational gaps.
               </p>

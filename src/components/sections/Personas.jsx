@@ -8,7 +8,7 @@ const RAHUL_IMG_SRC = `${import.meta.env.BASE_URL}assets/persona-rahul.png`
 
 const PEOPLE = [
   {
-    name: 'Priya Sharma', img: PRIYA_IMG_SRC, hue: '#e11d5a',
+    name: 'Priya Sharma', img: PRIYA_IMG_SRC, hue: '#c10448',
     role: 'Relationship Manager',
     meta: 'Front-line · 3 yrs · Field + Office · Mumbai',
     quote: 'I just want one app that shows me everything for the day.',
@@ -17,7 +17,7 @@ const PEOPLE = [
     jobs: ['Plan my day', 'Customer follow-ups', 'Cross-sell', 'Task tracking', 'Team co-ordination'],
   },
   {
-    name: 'Rahul Seth', img: RAHUL_IMG_SRC, hue: '#a4123f',
+    name: 'Rahul Seth', img: RAHUL_IMG_SRC, hue: '#c10448',
     role: 'Senior RM / Supervisor',
     meta: 'Team Lead · 8 yrs · Manages 8 RMs · Pune',
     quote: 'I need visibility into what my team is doing without chasing.',
@@ -31,8 +31,7 @@ export default function Personas() {
   return (
     <section id="personas" className="section section--alt">
       <div className="container">
-        <Reveal className="head head--center" style={{ marginBottom: 52 }}>
-          <p className="eyebrow">02 · Define</p>
+        <Reveal className="head head--center" style={{ marginBottom: 20 }}>
           <h2 className="section-title">Who We Designed For</h2>
           <p className="section-sub center">
             Two distinct user roles emerged from research, each with different

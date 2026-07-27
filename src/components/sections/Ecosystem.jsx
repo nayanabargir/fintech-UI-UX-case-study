@@ -71,32 +71,39 @@ export default function Ecosystem() {
   return (
     <section id="ecosystem" className="section section--alt">
       <div className="container">
-        <div className="eco-top">
-          <Reveal className="head">
-            <h2 className="section-title">The Existing Ecosystem</h2>
-            <p className="section-sub">
-              Through stakeholder interviews and workflow mapping, we identified
-              the tools and processes relationship managers relied on throughout
-              the day.
-            </p>
-          </Reveal>
+        <Reveal className="eco-head">
+          <h2 className="section-title">The Existing Ecosystem</h2>
+        </Reveal>
 
-          <Reveal variants={fadeUp} className="eco-observed-block">
-            <p className="eco-observed-label">What we observed</p>
-            <motion.ul className="eco-observed" variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={viewport}>
-              {OBSERVED.map((o, i) => (
-                <motion.li key={i} variants={fadeUp}>
-                  <span className="num-chip num-chip--dot">{`0${i + 1}`}</span>
-                  <span>{o}</span>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </Reveal>
-        </div>
+        <div className="eco-body">
+          <div className="eco-left">
+            <Reveal>
+              <p className="section-sub">
+                Through stakeholder interviews and workflow mapping, we
+                identified the tools and processes relationship managers relied
+                on throughout the day.
+              </p>
+            </Reveal>
 
-        <p className="eco-map-title center">Fragmented &amp; disconnected ecosystem</p>
+            <Reveal variants={fadeUp} className="eco-observed-block">
+              <p className="eco-observed-label">What we observed</p>
+              <div className="eco-observed-card">
+                <motion.ul className="eco-observed" variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={viewport}>
+                  {OBSERVED.map((o, i) => (
+                    <motion.li key={i} variants={fadeUp}>
+                      <span className="eco-observed__num">{`0${i + 1}`}</span>
+                      <span>{o}</span>
+                    </motion.li>
+                  ))}
+                </motion.ul>
+              </div>
+            </Reveal>
+          </div>
 
-        <Reveal variants={scaleIn} className="eco-diagram">
+          <div className="eco-right">
+            <p className="eco-map-title">Fragmented &amp; disconnected ecosystem</p>
+
+            <Reveal variants={scaleIn} className="eco-diagram">
           <svg className="eco-arrows" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-hidden>
             <defs>
               {Object.entries(FLOW).map(([k, col]) => (
@@ -149,16 +156,18 @@ export default function Ecosystem() {
 
         </Reveal>
 
-        <Reveal variants={fadeUp} className="eco-legend">
-          {LEGEND.map((l) => (
-            <div className="eco-legend__item" key={l.t}>
-              <span className="eco-legend__line" style={{ color: l.c }}>
-                <svg viewBox="0 0 40 10" width="40" height="10"><line x1="2" y1="5" x2="30" y2="5" stroke={l.c} strokeWidth="2" strokeDasharray="5 4" /><path d="M30 1l6 4-6 4z" fill={l.c} /></svg>
-              </span>
-              <div><b>{l.t}</b><span>{l.s}</span></div>
-            </div>
-          ))}
-        </Reveal>
+            <Reveal variants={fadeUp} className="eco-legend">
+              {LEGEND.map((l) => (
+                <div className="eco-legend__item" key={l.t}>
+                  <span className="eco-legend__line" style={{ color: l.c }}>
+                    <svg viewBox="0 0 40 10" width="40" height="10"><line x1="2" y1="5" x2="30" y2="5" stroke={l.c} strokeWidth="2" strokeDasharray="5 4" /><path d="M30 1l6 4-6 4z" fill={l.c} /></svg>
+                  </span>
+                  <div><b>{l.t}</b><span>{l.s}</span></div>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </div>
       </div>
     </section>
   )

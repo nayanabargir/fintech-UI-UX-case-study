@@ -1,26 +1,47 @@
+#attendance.section { align-items: start; }
+#attendance .head { padding-top: 0; }
+#attendance .section-title {
+  font-size: clamp(34px, 3.4vw, 50px);
+  line-height: 1.05;
+  font-weight: 600;
+  color: #0f172a;
+}
+#attendance .head--center .section-sub {
+  font-size: 18px;
+  line-height: 28px;
+  color: #3c4257;
+  max-width: 780px;
+}
 .att-kicker {
   font-size: 14px; font-weight: 800; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--brand);
 }
-.att-fan {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  min-height: 480px;
-  margin-bottom: 40px;
+
+.att-showcase {
+  max-width: 1120px;
+  margin: 0 auto;
 }
-.att-fan__item {
-  margin: 0 -26px;
-  filter: drop-shadow(0 24px 40px rgba(60, 6, 24, 0.16));
-  transition: transform 0.4s var(--ease);
+
+.att-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.att-fan__item:nth-child(1) { transform: translateY(24px) rotate(-8deg); }
-.att-fan__item:nth-child(2) { transform: translateY(10px) rotate(-4deg); }
-.att-fan__item.is-hero { z-index: 5; margin: 0 -10px; }
-.att-fan__item:nth-child(4) { transform: translateY(10px) rotate(4deg); }
-.att-fan__item:nth-child(5) { transform: translateY(24px) rotate(8deg); }
-.att-fan__item:hover { transform: translateY(-6px) rotate(0deg); z-index: 6; }
+
+@media (min-width: 901px) {
+  #attendance .container {
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - clamp(88px, 11vh, 112px) - clamp(24px, 3.5vh, 44px));
+  }
+
+  .att-showcase img {
+    max-height: min(54vh, 640px);
+    margin: 0 auto;
+    width: auto;
+    max-width: 100%;
+  }
+}
 
 .att-features {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
@@ -34,11 +55,8 @@
 .att-feature p { font-size: 12.5px; line-height: 1.4; color: var(--ink-500); margin-top: 3px; }
 
 @media (max-width: 1000px) {
-  .att-fan__item { margin: 0 -18px; }
   .att-features { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
 }
 @media (max-width: 720px) {
-  .att-fan { flex-wrap: wrap; gap: 20px; min-height: 0; }
-  .att-fan__item, .att-fan__item:nth-child(n) { margin: 0; transform: none; }
   .att-features { grid-template-columns: 1fr; }
 }

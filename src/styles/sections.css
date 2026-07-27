@@ -102,3 +102,37 @@
   .grid { gap: 18px; }
   .head { padding-top: var(--section-head-offset-mobile, 36px); }
 }
+
+/* Align section content to the exact width of the floating nav pill
+   (min(1200px, 100vw - 40px), centered) so every block lines up with it. */
+#ecosystem .container,
+#voices .container,
+#dayinlife .container,
+#patterns .container,
+#personas .container,
+#fragmented .container,
+#solution .container,
+#wireframes .container {
+  width: min(1200px, calc(100% - 40px));
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* These sections are designed to sit within one screen — trim the tall
+   default section padding so the content clears the nav yet still fits. */
+#ecosystem.section,
+#voices.section,
+#dayinlife.section,
+#patterns.section,
+#personas.section,
+#fragmented.section,
+#solution.section,
+#wireframes.section,
+#attendance.section,
+#holistic.section,
+#walkthrough.section,
+#takeaways.section {
+  padding-top: clamp(88px, 11vh, 112px);
+  padding-bottom: clamp(24px, 3.5vh, 44px);
+}

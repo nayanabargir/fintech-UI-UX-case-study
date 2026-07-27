@@ -27,7 +27,6 @@ export default function Solution() {
     <section id="solution" className="section section--alt">
       <div className="container">
         <Reveal className="head" style={{ marginBottom: 46 }}>
-          <p className="eyebrow">03 · Ideate</p>
           <h2 className="section-title">Shaping the Solution</h2>
           <p className="section-sub">
             With research insights synthesised, we defined key opportunities and
@@ -38,7 +37,9 @@ export default function Solution() {
 
         <div className="so-grid">
           <div>
-            <p className="so-col-label">How might we…</p>
+            <div className="so-col-head">
+              <p className="so-col-label">How might we…</p>
+            </div>
             <motion.div
               className="so-hmw card"
               variants={stagger(0.1)}
@@ -66,10 +67,14 @@ export default function Solution() {
               <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#c9003c" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2A6 6 0 0 1 12 3Z" /></svg>
               <span>From insights<br />to principles</span>
             </motion.div>
+            <p className="so-mid__cap">From research insights<br />to design direction.</p>
           </div>
 
           <div>
-            <p className="so-col-label">What guided the solution</p>
+            <div className="so-col-head">
+              <p className="so-col-label">What guided the solution</p>
+              <p className="so-col-sub">Project-specific principles derived from research insights.</p>
+            </div>
             <motion.div
               className="so-principles"
               variants={stagger(0.1)}

@@ -5,25 +5,25 @@ import './dayinlife.css'
 
 const SLOTS = [
   {
-    time: '9:00 AM - 10:00 AM',
+    time: '9:00 AM – 10:00 AM',
     t: 'Attendance',
     b: "Mark attendance and review the day's priorities.",
     icon: 'sunrise',
   },
   {
-    time: '10:00 AM - 12:30 PM',
+    time: '10:00 AM – 12:30 PM',
     t: 'Meetings',
-    b: 'Attend customer and team meetings.',
+    b: 'Attend customers and team meetings.',
     icon: 'sun',
   },
   {
-    time: '2:30 PM - 3:30 PM',
+    time: '2:30 PM – 3:30 PM',
     t: 'Expenses',
     b: 'Submit and track expenses.',
     icon: 'sun-mid',
   },
   {
-    time: '3:30 PM - 5:30 PM',
+    time: '3:30 PM – 5:30 PM',
     t: 'Follow-ups',
     b: 'Follow up on customer requests.',
     icon: 'sun',
@@ -49,7 +49,7 @@ export default function DayInLife() {
   return (
     <section id="dayinlife" className="section section--alt">
       <div className="container">
-        <Reveal className="head head--center" style={{ marginBottom: 60 }}>
+        <Reveal className="head head--center dil-head">
           <h2 className="section-title">A Day in RM&apos;s Life</h2>
           <p className="section-sub center">
             To better understand their workflow, we mapped a typical day in the
@@ -59,7 +59,7 @@ export default function DayInLife() {
 
         <motion.div
           className="dil-timeline"
-          variants={stagger(0.13)}
+          variants={stagger(0.12)}
           initial="hidden"
           whileInView="show"
           viewport={viewport}
@@ -79,7 +79,7 @@ export default function DayInLife() {
           ))}
         </motion.div>
 
-        <Reveal variants={fadeUp} className="dil-tools card">
+        <Reveal variants={fadeUp} className="dil-tools">
           <div className="dil-tools__intro">
             <span>Tools Used</span>
             <p>across the workflow</p>

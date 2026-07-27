@@ -1,3 +1,17 @@
+#fragmented .section-title {
+  font-size: clamp(34px, 3.4vw, 50px);
+  line-height: 1.05;
+  font-weight: 600;
+  color: #0f172a;
+  text-align: left;
+}
+#fragmented .head .section-sub {
+  font-size: 20px;
+  line-height: 30px;
+  color: #3c4257;
+  text-align: left;
+}
+
 .fr-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -5,63 +19,40 @@
   align-items: center;
 }
 .fr-orbit {
-  position: relative;
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 1;
+  max-width: 600px;
   margin: 0 auto;
 }
-.fr-orbit__ring {
-  position: absolute; border-radius: 50%;
-  border: 1.5px dashed #f0c2d3;
-  left: 50%; top: 50%; transform: translate(-50%, -50%);
-}
-.fr-orbit__ring--1 { width: 84%; height: 84%; animation: frSpin 40s linear infinite; }
-.fr-orbit__ring--2 { width: 58%; height: 58%; animation: frSpin 28s linear infinite reverse; }
-@keyframes frSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-.fr-orbit__center {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 150px; height: 150px; z-index: 3;
-  display: grid; place-items: center;
-}
-.fr-orbit__center img { width: 100%; height: auto; }
-.fr-sat {
-  position: absolute; transform: translate(-50%, -50%);
-  display: inline-flex; align-items: center; gap: 7px;
-  background: #fff; border: 1px solid var(--line);
-  border-radius: 999px; padding: 8px 15px;
-  font-size: 13px; font-weight: 700; color: var(--ink-800);
-  box-shadow: 0 10px 22px rgba(60, 6, 24, 0.1);
-  white-space: nowrap;
-}
-.fr-sat__ic {
-  display: inline-grid; place-items: center;
-  width: 26px; height: 26px; border-radius: 50%;
-  background: var(--surface-tint); color: var(--brand);
-}
+.fr-orbit img { width: 100%; height: auto; display: block; }
 
-.fr-copy h3 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: var(--ink-900); line-height: 1.12; letter-spacing: -0.02em; }
-.fr-copy__lead { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: var(--ink-900); margin-top: 14px; }
-.fr-copy__lead strong { color: var(--brand); }
-.fr-copy__body { margin-top: 18px; font-size: 16px; line-height: 1.6; color: var(--ink-500); max-width: 440px; }
+.fr-copy h3 { font-size: 35px; font-weight: 600; color: #111827; line-height: 42px; letter-spacing: -0.7px; max-width: 475px; }
+.fr-copy__lead { font-size: 35px; font-weight: 600; color: #111827; line-height: 42px; letter-spacing: -0.7px; margin-top: 30px; }
+.fr-copy__frag { font-size: 35px; font-weight: 600; color: #c2185b; line-height: 50px; letter-spacing: -0.7px; }
+.fr-copy__body { margin-top: 18px; font-size: 18px; line-height: 27px; color: #374151; max-width: 470px; }
+
+@media (max-width: 640px) {
+  .fr-copy h3, .fr-copy__lead, .fr-copy__frag { font-size: 28px; line-height: 1.25; }
+}
 
 .fr-impact-wrap {
-  margin-top: 56px;
-  background: linear-gradient(120deg, #fdeef3, #fff6f9);
-  border: 1px solid #f6d6e2;
-  border-radius: var(--radius);
-  padding: 34px 30px;
+  position: relative;
+  margin-top: 44px;
+  background: #fff8fb;
+  border: 1px solid #ffbcd8;
+  border-radius: 20px;
+  padding: 34px 30px 30px;
 }
 .fr-impact-label {
-  text-align: center; font-size: 12px; font-weight: 800;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-700);
-  margin-bottom: 26px; position: relative;
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  padding: 0 18px; background: #fff8fb;
+  text-align: center; font-size: 16px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #313751;
 }
-.fr-impacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.fr-impact { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 8px; }
-.fr-impact:not(:last-child) { border-right: 1px solid #f0cfdc; }
-.fr-impact h4 { font-size: 15px; font-weight: 700; color: var(--ink-900); }
-.fr-impact p { font-size: 13px; line-height: 1.45; color: var(--ink-500); }
+.fr-impacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+.fr-impact { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px; }
+.fr-impact:not(:last-child) { border-right: 1px solid #f6cfde; }
+.fr-impact h4 { font-size: 16px; font-weight: 700; color: #313751; }
+.fr-impact p { font-size: 16px; line-height: 1.55; color: #313751; font-weight: 500; }
 
 @media (max-width: 900px) {
   .fr-grid { grid-template-columns: 1fr; gap: 40px; }

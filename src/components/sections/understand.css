@@ -25,8 +25,17 @@
   flex-direction: column;
   justify-content: flex-start;
   gap: clamp(28px, 4vh, 52px);
+  /* Desk photo faintly visible through the middle, fading to white at the
+     top (behind the heading) and again near the bottom (behind the stat bar) */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.52) 38%, rgba(255, 255, 255, 0.42) 100%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.82) 28%,
+      rgba(255, 255, 255, 0.5) 55%,
+      rgba(255, 255, 255, 0.58) 82%,
+      rgba(255, 255, 255, 0.94) 100%
+    ),
     var(--un-bg);
   background-size: cover;
   background-position: center;
@@ -34,29 +43,45 @@
 
 .un-grid {
   display: grid;
-  /* left column sized to the heading/paragraph; steps sit right after it */
-  grid-template-columns: minmax(0, 420px) 1fr;
+  /* left column + gap = 518px so the steps start at the same x as Figma
+     (badge 01 at ~518px within the 1200px content box) */
+  grid-template-columns: minmax(0, 474px) 1fr;
   gap: 44px;
   align-items: start;
 }
 
 .un-grid .head .eyebrow {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #d11a63;
+}
+
+#understand .section-title {
+  font-size: 50px;
+  line-height: 59px;
+  font-weight: 600;
+  color: #0f172a;
 }
 
 .un-grid .head .section-sub {
-  max-width: 340px;
+  max-width: 394px;
+  font-size: 20px;
+  line-height: 27px;
+  color: #52525b;
 }
 
 .un-steps {
-  --un-chip-size: 34px;
+  --un-chip-size: 42px;
   --un-steps-top-pad: 8px;
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  max-width: 560px;
+  /* fill the full remaining width and spread the 3 columns evenly, so
+     step 03 lands at the content/nav right edge like the Figma frame */
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
   margin-top: var(--section-head-offset, 64px);
   padding-top: var(--un-steps-top-pad);
 }
@@ -65,8 +90,10 @@
   position: absolute;
   top: calc(var(--un-steps-top-pad) + (var(--un-chip-size) / 2));
   transform: translateY(-50%);
-  left: 12px;
-  right: 12px;
+  /* start at badge 01's center (21px in) and run past badge 03's center
+     (each column is 175px, badge center sits 21px from its left edge) */
+  left: 21px;
+  right: 130px;
   height: 2px;
   background-image: linear-gradient(90deg, var(--brand) 50%, transparent 0);
   background-size: 10px 2px;
@@ -77,12 +104,33 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 190px;
+  flex: 0 0 175px;
+  width: 175px;
+  max-width: 175px;
 }
 
 .un-step .num-chip {
   position: relative;
   z-index: 2;
+  width: var(--un-chip-size);
+  height: var(--un-chip-size);
+  min-width: var(--un-chip-size);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.un-step .mini-title {
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 600;
+  color: #07122b;
+}
+
+.un-step .mini-body {
+  font-size: 16px;
+  line-height: 26px;
+  color: #23293a;
 }
 
 .un-stats {
@@ -96,17 +144,21 @@
   background: linear-gradient(100deg, rgba(255, 255, 255, 0.98), rgba(255, 247, 250, 0.98));
   border-color: #f6d6e2;
   /* slim & smart — compact height */
-  padding: 16px 22px;
+  padding: 20px 28px;
   border-radius: 16px;
   backdrop-filter: blur(2px);
 }
 
 .un-stats .stat-num {
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: 40px;
+  font-weight: 700;
+  color: #b51255;
 }
 
 .un-stats .stat-label {
-  margin-top: 2px;
+  margin-top: 6px;
+  font-size: 16px;
+  color: #1c2433;
 }
 
 .un-stat {
@@ -137,9 +189,15 @@
   }
 
   .un-steps {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 24px;
     margin-top: 0;
+  }
+
+  .un-step {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 320px;
   }
 
   .un-steps__line {
@@ -149,5 +207,23 @@
   .un-stats {
     grid-template-columns: repeat(2, 1fr);
     gap: 22px 0;
+  }
+
+  #understand .section-title {
+    font-size: 38px;
+    line-height: 42px;
+  }
+
+  .un-grid .head .section-sub {
+    font-size: 17px;
+    line-height: 25px;
+  }
+
+  .un-step .mini-title {
+    font-size: 20px;
+  }
+
+  .un-stats .stat-num {
+    font-size: 34px;
   }
 }

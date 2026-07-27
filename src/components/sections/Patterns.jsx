@@ -3,13 +3,8 @@ import Reveal from '../ui/Reveal'
 import { fadeUp, stagger, viewport, scaleIn } from '../ui/motion'
 import './patterns.css'
 
-const LEGEND = [
-  { t: 'Disconnected Systems', c: 'var(--c-pink)' },
-  { t: 'Manual Coordination', c: 'var(--c-orange)' },
-  { t: 'Lack of Progress Visibility', c: 'var(--c-purple)' },
-  { t: 'Communication Overload', c: 'var(--c-blue)' },
-  { t: 'Inefficient Workflows', c: 'var(--c-green)' },
-]
+const KEY_PATTERNS_SRC = `${import.meta.env.BASE_URL}assets/key_patterns.png`
+
 const stroke = { fill: 'none', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' }
 const ICONS = {
   link: (
@@ -55,14 +50,12 @@ const CARDS = [
   { n: '04', t: 'Communication Overload', d: 'Critical updates were scattered across channels.', c: 'var(--c-blue)', ic: ICONS.chat },
   { n: '05', t: 'Inefficient Workflows', d: 'Tasks involved unnecessary steps and handoffs.', c: 'var(--c-green)', ic: ICONS.workflow },
 ]
-const STICKIES = ['#f9d976', '#f6a5c0', '#c4b5fd', '#a5d8ff', '#bbf7d0', '#fbcfe8', '#fde68a', '#bfdbfe']
 
 export default function Patterns() {
   return (
     <section id="patterns" className="section section--white">
       <div className="container">
-        <Reveal className="head head--center" style={{ marginBottom: 48 }}>
-          <p className="eyebrow">02 · Define</p>
+        <Reveal className="head head--center" style={{ marginBottom: 26 }}>
           <h2 className="section-title">Key Patterns Uncovered</h2>
           <p className="section-sub center">
             We synthesized 40+ observations from interviews, shadowing and
@@ -70,35 +63,11 @@ export default function Patterns() {
           </p>
         </Reveal>
 
-        <Reveal variants={scaleIn} className="pat-flow card">
-          <div className="pat-flow__labels">
-            <span className="pat-chip">Raw Insights<small>40+ observations</small></span>
-            <span className="pat-chip">Affinity Clustering<small>grouped into meaningful clusters</small></span>
-            <span className="pat-chip">Key Patterns<small>5 recurring themes</small></span>
-          </div>
-
-          <div className="pat-flow__stages">
-            <div className="pat-board">
-              {STICKIES.map((c, i) => (
-                <span key={i} className="pat-note" style={{ background: c, transform: `rotate(${(i % 3 - 1) * 4}deg)` }} />
-              ))}
-            </div>
-            <span className="pat-arrow">→</span>
-            <div className="pat-clusters">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <span key={i} className="pat-cluster" style={{ borderColor: LEGEND[i].c }}>
-                  <span style={{ background: LEGEND[i].c }} />
-                  <span style={{ background: LEGEND[i].c }} />
-                </span>
-              ))}
-            </div>
-            <span className="pat-arrow">→</span>
-            <ul className="pat-legend">
-              {LEGEND.map((l) => (
-                <li key={l.t}><span style={{ background: l.c }} />{l.t}</li>
-              ))}
-            </ul>
-          </div>
+        <Reveal variants={scaleIn} className="pat-flow">
+          <img
+            src={KEY_PATTERNS_SRC}
+            alt="Affinity mapping flow: 40+ raw insights grouped into meaningful clusters, distilled into 5 recurring patterns"
+          />
         </Reveal>
 
         <motion.div

@@ -1,23 +1,54 @@
+/* =========================================================
+   A Day in RM's Life — matches the Figma frame (Group 5638)
+   Centered header + dotted-line timeline + pink Tools bar
+   ========================================================= */
+
+.dil-head .eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #d11a63;
+}
+
+#dayinlife .section-title {
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 1.05;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+#dayinlife .dil-head .section-sub {
+  margin-top: 12px;
+  font-size: 20px;
+  line-height: 30px;
+  color: #3c4257;
+  max-width: 720px;
+}
+
+/* ---- timeline ---- */
 .dil-timeline {
-  --dil-dot-size: 18px;
+  --dil-dot-size: 16px;
+  --dil-line-y: 80px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   align-items: start;
-  margin-bottom: 44px;
+  margin: clamp(20px, 3vh, 36px) 0 clamp(22px, 3vh, 36px);
 }
 
 .dil-timeline__line {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 110px;
+  left: 10%;
+  right: 10%;
+  top: var(--dil-line-y);
   transform: translateY(-50%);
   height: 2px;
-  background-image: linear-gradient(90deg, var(--brand) 50%, transparent 0);
+  background-image: linear-gradient(90deg, var(--brand) 45%, transparent 0);
   background-size: 10px 2px;
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .dil-slot {
@@ -30,13 +61,13 @@
 .dil-slot__icon {
   display: grid;
   place-items: center;
-  height: 86px;
-  margin-bottom: 30px;
+  height: 56px;
+  margin-bottom: 0;
 }
 
 .dil-slot__dot {
   position: absolute;
-  top: calc(110px - (var(--dil-dot-size) / 2));
+  top: calc(var(--dil-line-y) - (var(--dil-dot-size) / 2));
   left: 50%;
   transform: translateX(-50%);
   width: var(--dil-dot-size);
@@ -47,62 +78,61 @@
 }
 
 .dil-slot__time {
-  color: var(--brand);
-  font-size: 14px;
-  font-weight: 800;
-  margin-top: 100px;
-  margin-bottom: 14px;
+  color: #e31c5f;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 42px;
+  margin-bottom: 10px;
 }
 
 .dil-slot__title {
-  font-size: clamp(20px, 1.7vw, 28px);
-  font-weight: 500;
-  color: var(--ink-900);
+  font-size: 21px;
+  font-weight: 700;
+  color: #14142b;
   line-height: 1.1;
 }
 
 .dil-slot__rule {
   display: inline-block;
   width: 28px;
-  height: 4px;
+  height: 3px;
   border-radius: 999px;
   background: var(--brand);
-  margin: 16px 0 14px;
+  margin: 14px 0 12px;
 }
 
 .dil-slot__body {
-  max-width: 156px;
+  max-width: 205px;
   margin: 0 auto;
-  color: var(--ink-500);
-  font-size: 13px;
-  line-height: 1.45;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
+/* ---- Tools used bar (full-width, nav-aligned) ---- */
 .dil-tools {
   display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 10px;
+  grid-template-columns: minmax(0, 230px) 1fr;
   align-items: center;
-  max-width: 860px;
-  margin: 100px auto 0;
-  padding: 10px 14px;
-  background: linear-gradient(100deg, #fffafb, #fdf3f6);
-  border-color: #f5e0e8;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(20px, 2.4vw, 28px) clamp(28px, 3.5vw, 48px);
+  background: #faf3f5;
+  border-radius: 18px;
 }
 
 .dil-tools__intro span {
   display: block;
-  color: var(--brand);
+  color: #d61b68;
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: clamp(16px, 1.35vw, 21px);
-  font-weight: 800;
 }
 
 .dil-tools__intro p {
-  font-size: clamp(12px, 1vw, 16px);
-  line-height: 1.12;
-  color: #20214b;
+  margin-top: 4px;
+  color: #09113e;
+  font-size: clamp(15px, 1.4vw, 20px);
 }
 
 .dil-tools__grid {
@@ -112,12 +142,12 @@
 
 .dil-tool {
   display: grid;
-  gap: 6px;
+  gap: 10px;
   justify-items: center;
   align-content: center;
-  min-height: 68px;
-  padding: 4px 3px;
-  border-left: 1px solid #f0dde5;
+  min-height: 66px;
+  padding: 4px 6px;
+  border-left: 1px solid #eedbe3;
 }
 
 .dil-tool:first-child {
@@ -125,22 +155,25 @@
 }
 
 .dil-tool__icon {
-  color: rgba(43, 41, 66, 0.78);
+  color: rgba(43, 41, 66, 0.72);
+  line-height: 0;
 }
 
 .dil-tool__label {
   text-align: center;
   text-transform: uppercase;
   color: #2b2942;
-  font-size: 8px;
-  font-weight: 800;
-  line-height: 1.25;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
 }
 
+/* ---- responsive ---- */
 @media (max-width: 980px) {
   .dil-timeline {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 18px;
   }
 
   .dil-timeline__line {
@@ -148,29 +181,34 @@
   }
 
   .dil-slot {
-    padding: 24px 22px;
+    padding: 22px 18px;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: 18px;
     background: #fff;
     box-shadow: 0 14px 30px rgba(60, 6, 24, 0.05);
   }
 
   .dil-slot__icon {
-    margin-bottom: 18px;
     height: auto;
+    margin-bottom: 16px;
   }
 
   .dil-slot__dot {
     display: none;
   }
 
+  .dil-slot__time {
+    margin-top: 0;
+  }
+
   .dil-tools {
     grid-template-columns: 1fr;
-    padding: 24px;
+    gap: 20px;
   }
 
   .dil-tools__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
   }
 
   .dil-tool:nth-child(4) {
@@ -178,7 +216,11 @@
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 560px) {
+  .dil-timeline {
+    grid-template-columns: 1fr;
+  }
+
   .dil-tools__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
